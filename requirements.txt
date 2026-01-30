@@ -1,0 +1,8 @@
+# This file lists all the Python dependencies required for the project.
+# To install, run: pip install -r requirements.txt
+
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+supabase==2.3.0
+pydantic-settings==2.1.0
+python-dotenv==1.0.1
