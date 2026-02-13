@@ -7,20 +7,41 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class LessonStatus(str, Enum):
-    #change the enums to 'pending, confirmed, rejected, cancelled, completed'
     pending = "pending"
     confirmed = "confirmed"
     rejected = "rejected"
-    cancelled = "cancelled" 
+    cancelled = "cancelled"
     concluded = "concluded"
     missed = "missed"
 
 
+class Slot(BaseModel):
+    """
+    Represents an available time slot opened by a teacher.
+    Use this for the 'Available Hours' grid in the frontend.
+    """
+    model_config = ConfigDict(extra="forbid")
+
+    id: UUID = Field(..., description="Unique identifier for the slot.")
+    teacher_id: UUID = Field(..., description="Teacher identifier.")
+    
+    date: Date = Field(..., description="Slot date.")
+    start_time: time = Field(..., description="Start time.")
+    end_time: time = Field(..., description="End time.")
+    
+    is_booked: bool = Field(False, description="Whether this slot has been booked.")
+
+
 class Lesson(BaseModel):
+    """
+    Represents a booked class (Lesson).
+    This maps to the 'classes' table.
+    """
     model_config = ConfigDict(extra="forbid")
 
     id: UUID = Field(..., description="Unique identifier for the lesson.")
     teacher_id: Optional[UUID] = Field(None, description="Teacher identifier.")
+    student_id: UUID = Field(..., description="Student identifier (The one who booked).")
 
     subject: str = Field(..., min_length=1, description="Subject name, e.g., Mathematics.")
     topic: Optional[str] = Field(None, description="Lesson topic/title, e.g., Quadratic Equations.")

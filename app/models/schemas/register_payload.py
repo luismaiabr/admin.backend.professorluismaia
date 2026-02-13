@@ -8,19 +8,15 @@ class StudentGradeLevel(str, Enum):
     MEDIO = "Ensino Médio (1º ao 3º ano)"
 
 
-class ResponsibleRegistration(BaseModel):
-    full_name: str = Field(..., min_length=1, description="Guardian/responsible person's full name.")
-    
 
 class StudentRegistration(BaseModel):
-    student_id: UUID = Field(..., description="Student identifier.")
-    full_name: str = Field(..., min_length=1, description="Student's full name.")
-    grade_level: StudentGradeLevel = Field(..., description="Student's year/grade level selection.")
-    email: EmailStr = Field(..., description="Student's email for login.")
+    model_config = ConfigDict(populate_by_name=True)
+
+    full_name: str = Field(..., min_length=1, description="Student's full name.", alias="nomeAluno")
+    grade_level: StudentGradeLevel = Field(..., description="Student's year/grade level selection.", alias="anoSerie")
+    email: EmailStr = Field(..., description="Student's email for login.", alias="emailAluno")
 
 
-class RegistrationPayload(BaseModel):
+class StudentAccountRegistration(BaseModel):
     model_config = ConfigDict(extra="forbid")
-
-    responsible: ResponsibleRegistration
     student: StudentRegistration
